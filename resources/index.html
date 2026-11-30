@@ -17,9 +17,8 @@
   <meta property="og:url" content="https://structtek.com/resources/">
   <meta property="og:site_name" content="StructTech">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
 
   <!-- Meta Pixel -->
@@ -84,9 +83,9 @@
       background: var(--orange);
     }
     .kicker-text {
-      font-family: var(--font-mono);
+      font-family: var(--font-mono); font-weight: 600;
       font-size: 10px;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--orange);
     }
@@ -146,9 +145,9 @@
       flex-wrap: wrap;
     }
     .filter-label {
-      font-family: var(--font-mono);
+      font-family: var(--font-mono); font-weight: 600;
       font-size: 10px;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--muted);
       margin-right: 4px;
@@ -158,7 +157,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-family: var(--font-body);
+      font-family: var(--font-body); text-transform: none;
       font-size: 13px;
       font-weight: 500;
       color: var(--gray);
@@ -176,7 +175,7 @@
       color: #fff;
     }
     .filter-btn .filter-count {
-      font-family: var(--font-mono);
+      font-family: var(--font-mono); text-transform: uppercase; font-weight: 600; letter-spacing: 0.08em;
       font-size: 10px;
       opacity: 0.7;
     }
@@ -245,10 +244,10 @@
     .sheet-cell {
       background: #0d1326;
       padding: 5px 7px;
-      font-family: var(--font-mono);
+      font-family: var(--font-mono); text-transform: uppercase; font-weight: 600;
       font-size: 7.5px;
       color: var(--muted);
-      letter-spacing: 0.05em;
+      letter-spacing: 0.08em;
     }
     .sheet-cell.hd { background: #111827; color: var(--orange); font-size: 7px; letter-spacing: 0.08em; }
     .sheet-row {
@@ -377,11 +376,11 @@
       padding: 7px 10px;
     }
     .touch-day {
-      font-family: var(--font-mono);
+      font-family: var(--font-mono); text-transform: uppercase; font-weight: 600;
       font-size: 8px;
       color: var(--orange);
       text-align: center;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
     }
     .touch-lines { display: flex; flex-direction: column; gap: 3px; }
     .touch-line { height: 4px; background: #1a2744; border-radius: 1px; }
@@ -412,7 +411,7 @@
       justify-content: center;
     }
     .cal-hd-cell span {
-      font-family: var(--font-mono);
+      font-family: var(--font-mono); text-transform: uppercase; font-weight: 600;
       font-size: 6px;
       color: var(--muted);
       letter-spacing: 0.08em;
@@ -423,7 +422,7 @@
       gap: 2px;
     }
     .cal-row-lbl {
-      font-family: var(--font-mono);
+      font-family: var(--font-mono); text-transform: uppercase; font-weight: 600; letter-spacing: 0.08em;
       font-size: 7px;
       color: var(--muted);
       padding: 4px 6px;
@@ -515,9 +514,9 @@
       margin-bottom: 12px;
     }
     .tpl-cat-badge {
-      font-family: var(--font-mono);
+      font-family: var(--font-mono); font-weight: 600;
       font-size: 9px;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       padding: 3px 10px;
       border-radius: 20px;
@@ -529,14 +528,14 @@
     .cat-schedule .tpl-cat-badge  { color: var(--yellow);  border-color: #7a5a0a; background: #150f02; }
 
     .tpl-format {
-      font-family: var(--font-mono);
+      font-family: var(--font-mono); font-weight: 600;
       font-size: 9px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--muted);
     }
     .tpl-name {
-      font-family: var(--font-head);
+      font-family: var(--font-head); text-transform: uppercase; font-weight: 800;
       font-size: 22px;
       color: var(--white);
       letter-spacing: 0.03em;
@@ -557,9 +556,9 @@
       margin-bottom: 20px;
     }
     .trade-tag {
-      font-family: var(--font-mono);
+      font-family: var(--font-mono); font-weight: 600;
       font-size: 9px;
-      letter-spacing: 0.07em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--muted);
       background: var(--bg-card-2);
@@ -589,7 +588,7 @@
       background: var(--bg-card-2);
       border: 1px solid var(--border-hl);
       color: var(--white);
-      font-family: var(--font-body);
+      font-family: var(--font-body); text-transform: none;
       font-weight: 600;
       font-size: 12px;
       padding: 9px 18px;
@@ -638,15 +637,15 @@
     }
     .article-card-body { flex: 1; }
     .article-card-label {
-      font-family: var(--font-mono);
+      font-family: var(--font-mono); font-weight: 600;
       font-size: 9px;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--orange);
       margin-bottom: 8px;
     }
     .article-card-title {
-      font-family: var(--font-head);
+      font-family: var(--font-head); text-transform: uppercase; font-weight: 800;
       font-size: 18px;
       color: var(--white);
       margin-bottom: 8px;
@@ -715,7 +714,7 @@
       <a href="/contact/">Contact</a>
       <a href="https://audit.structtek.com" class="track-cta">Free Scan</a>
     </div>
-    <a href="/install/" class="nav-cta">BOOK INSTALL CALL →</a>
+    <a href="/install/" class="nav-cta">BOOK MY LEAD CAPTURE CALL →</a>
     <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
@@ -727,7 +726,7 @@
   <a href="/about/">About</a>
   <a href="/contact/">Contact</a>
   <a href="https://audit.structtek.com" class="track-cta">Free Scan</a>
-  <a href="/install/" class="nav-cta">BOOK MY INSTALL CALL →</a>
+  <a href="/install/" class="nav-cta">BOOK MY LEAD CAPTURE CALL →</a>
 </div>
 <div class="nav-spacer"></div>
 
@@ -745,7 +744,7 @@
     </div>
     <h1>BUILT FROM<br>THE <em>FIELD.</em><br>NOT THE BOARDROOM.</h1>
     <p class="hero-sub">
-      Every template here came out of a real operational gap we found in a real
+      Every template here came out of a real operational gap I found in a real
       construction crew. No filler, no fluff — just the documents that 1–9 person
       operations are missing and losing money because of it.
     </p>
@@ -1148,14 +1147,6 @@
 
     <!-- ── Featured articles ── -->
     <div class="article-cards">
-      <a href="/resources/contractor-revenue-leak-report/" class="article-card">
-        <div class="article-icon">📊</div>
-        <div class="article-card-body">
-          <div class="article-card-label">Research Report</div>
-          <div class="article-card-title">THE SMALL CONTRACTOR REVENUE LEAK REPORT</div>
-          <div class="article-card-desc">What operational audits of 1–9 person crews reveal about where money silently disappears — by the numbers.</div>
-        </div>
-      </a>
       <a href="/resources/custom-operations-systems/" class="article-card">
         <div class="article-icon">⚙️</div>
         <div class="article-card-body">
@@ -1181,7 +1172,7 @@
       and tells you precisely where your money is going — with a personalized
       score and report in your inbox.
     </p>
-    <a href="https://audit.structtek.com" class="btn btn-orange btn-lg track-cta">
+    <a href="https://audit.structtek.com" class="btn btn-ghost btn-lg track-cta">
       TAKE THE FREE REVENUE LEAK SCAN →
     </a>
     <div class="cta-pills">
@@ -1190,7 +1181,7 @@
       <span class="cta-pill">✓ Personalized report</span>
       <span class="cta-pill">✓ Built for trades</span>
     </div>
-    <p style="margin-top:20px;"><a href="/install/" style="color:inherit; text-decoration:underline;">Already know you're leaking? Book your 14-Day Install call →</a></p>
+    <p style="margin-top:20px;"><a href="/install/" style="color:inherit; text-decoration:underline;">Already know you're leaking? Book your Lead Capture Call →</a></p>
   </div>
 </div>
 
@@ -1200,49 +1191,56 @@
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
+
       <div class="footer-brand">
         <div class="logo-pill">
-          <img src="/assets/logo.png" alt="StructTech">
+          <img src="/assets/logo.png" alt="StructTech" width="180" height="91">
         </div>
-        <p>Operational systems for construction crews of 1–9. We find the leaks and build the systems to close them.</p>
+        <p>Operational systems for construction crews of 1–9. I find the leaks and build the systems to close them.</p>
         <div class="footer-contact">
           <a href="tel:9374672660">937.467.2660</a>
           <a href="mailto:jacob@structtek.com">jacob@structtek.com</a>
           <span>561 Bellaire Dr<br>Tipp City, OH 45371</span>
         </div>
       </div>
+
       <div class="footer-col">
         <h4>NAVIGATE</h4>
         <ul>
           <li><a href="/">Home</a></li>
           <li><a href="/services/">Services</a></li>
           <li><a href="/about/">About</a></li>
-          <li><a href="/contact/">Contact</a></li>
-          <li><a href="/install/">14-Day Install</a></li>
+          <li><a href="/install/">14-Day Front-End Lead Capture</a></li>
+          <li><a href="/lead-to-job/">Lead-to-Job Engine</a></li>
         </ul>
       </div>
+
       <div class="footer-col">
         <h4>RESOURCES</h4>
         <ul>
-          <li><a href="/resources/contractor-revenue-leak-report/">Revenue Leak Report</a></li>
           <li><a href="/resources/custom-operations-systems/">Operations Guide</a></li>
-          <li><a href="/resources/">All Templates</a></li>
+          <li><a href="/resources/">All Resources</a></li>
         </ul>
       </div>
+
       <div class="footer-cta-col footer-col">
         <h4>GET STARTED</h4>
-        <p>The 14-Day Front-to-Back Ops Install. Live in 14 days, or your $1,500 Go-Live Fee back.</p>
-        <a href="/install/" class="btn btn-orange btn-sm">BOOK MY INSTALL CALL →</a>
-        <div class="footer-social" style="margin-top:20px;">
+        <p>The 14-Day Front-End Lead Capture. Live in 14 days, or your $1,500 Go-Live Fee back.</p>
+        <a href="/install/" class="btn btn-orange btn-sm">BOOK MY LEAD CAPTURE CALL →</a>
+        <div class="footer-social">
           <a href="https://facebook.com/structtek" class="social-link" aria-label="Facebook" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
           </a>
           <a href="https://instagram.com/structtek" class="social-link" aria-label="Instagram" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
           </a>
         </div>
       </div>
+
     </div>
+
+    <p class="footer-umbrella">The 14-Day Front-End Lead Capture and the Lead-to-Job Engine are part of the $10M Contractor Engine. Results vary; no income is guaranteed.</p>
+
     <div class="footer-bottom">
       <p>© 2026 StructTech LLC · Tipp City, Ohio · All rights reserved.</p>
       <div class="footer-legal">

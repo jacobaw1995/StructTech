@@ -3,11 +3,16 @@
    Consistent with Revenue Leak Scan funnel
    ===================================================== */
 
+/* ── 0. FONTS (self-hosted Barlow, same files as /install/) ── */
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-style:normal;font-display:swap;src:url(/assets/fonts/barlow-condensed-800.woff2) format("woff2")}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:600;font-style:normal;font-display:swap;src:url(/assets/fonts/barlow-semi-condensed-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:400;font-style:normal;font-display:swap;src:url(/assets/fonts/barlow-400.woff2) format("woff2")}
+
 /* ── 1. RESET ── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body {
-  font-family: var(--font-body);
+  font-family: var(--font-body); text-transform: none;
   background: var(--bg);
   color: var(--white);
   -webkit-font-smoothing: antialiased;
@@ -40,13 +45,14 @@ ul, ol { list-style: none; }
   --border:       #1a2744;
   --border-hl:    #2a3a5c;
 
-  --font-head:    'Bebas Neue', Impact, sans-serif;
-  --font-body:    'DM Sans', 'Inter', system-ui, sans-serif;
-  --font-mono:    'DM Mono', 'Courier New', monospace;
+  /* Display = Barlow Condensed 800 · Body = Barlow 400 · Labels = Barlow Semi Condensed 600 */
+  --font-head:    "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --font-body:    "Barlow", Arial, sans-serif;
+  --font-mono:    "Barlow Semi Condensed", Arial, sans-serif;
 
   --nav-h:        68px;
   --max-w:        1100px;
-  --max-w-text:   680px;
+  --max-w-text:   760px;
   --radius:       10px;
   --radius-sm:    6px;
   --radius-lg:    16px;
@@ -58,14 +64,16 @@ ul, ol { list-style: none; }
 /* ── 3. TYPOGRAPHY ── */
 h1, h2, h3, h4 {
   font-family: var(--font-head);
-  letter-spacing: 0.02em;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0;
   line-height: 1.05;
 }
 p { line-height: 1.7; }
 .eyebrow {
-  font-family: var(--font-mono);
+  font-family: var(--font-mono); font-weight: 600;
   font-size: 11px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
   display: block;
@@ -272,9 +280,9 @@ body.nav-open .nav-mobile { display: flex; }
   background: rgba(249,115,22,0.1);
   border: 1px solid rgba(249,115,22,0.3);
   color: var(--orange);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono); text-transform: uppercase; font-weight: 600;
   font-size: 11px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   padding: 6px 14px;
   border-radius: 20px;
   margin-bottom: 24px;
@@ -310,8 +318,8 @@ body.nav-open .nav-mobile { display: flex; }
   gap: 7px;
   font-size: 13px;
   color: var(--muted);
-  font-family: var(--font-mono);
-  letter-spacing: 0.04em;
+  font-family: var(--font-mono); text-transform: uppercase; font-weight: 600;
+  letter-spacing: 0.08em;
 }
 .hero-trust-item .check { color: var(--green); }
 
@@ -331,7 +339,7 @@ body.nav-open .nav-mobile { display: flex; }
   align-items: center;
   justify-content: center;
   gap: 8px;
-  font-family: var(--font-body);
+  font-family: var(--font-body); text-transform: none;
   font-weight: 700;
   border: none;
   border-radius: var(--radius-sm);
@@ -393,17 +401,17 @@ body.nav-open .nav-mobile { display: flex; }
 }
 .stat-item:last-child { border-right: none; }
 .stat-num {
-  font-family: var(--font-head);
+  font-family: var(--font-head); text-transform: uppercase; font-weight: 800;
   font-size: 44px;
   color: var(--orange);
   line-height: 1;
   display: block;
 }
 .stat-lbl {
-  font-family: var(--font-mono);
+  font-family: var(--font-mono); text-transform: uppercase; font-weight: 600;
   font-size: 10px;
   color: var(--muted);
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   display: block;
   margin-top: 4px;
 }
@@ -469,7 +477,7 @@ body.nav-open .nav-mobile { display: flex; }
   flex-shrink: 0;
 }
 .problem-card h3 {
-  font-family: var(--font-body);
+  font-family: var(--font-body); text-transform: none;
   font-size: 15px;
   font-weight: 700;
   margin-bottom: 8px;
@@ -513,7 +521,7 @@ body.nav-open .nav-mobile { display: flex; }
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-head);
+  font-family: var(--font-head); text-transform: uppercase; font-weight: 800;
   font-size: 24px;
   color: var(--orange);
   margin: 0 auto 20px;
@@ -521,7 +529,7 @@ body.nav-open .nav-mobile { display: flex; }
   z-index: 1;
 }
 .step-card h3 {
-  font-family: var(--font-body);
+  font-family: var(--font-body); text-transform: none;
   font-size: 15px;
   font-weight: 700;
   margin-bottom: 10px;
@@ -577,8 +585,8 @@ body.nav-open .nav-mobile { display: flex; }
 .cta-banner .trust-item {
   font-size: 12px;
   color: var(--muted);
-  font-family: var(--font-mono);
-  letter-spacing: 0.05em;
+  font-family: var(--font-mono); text-transform: uppercase; font-weight: 600;
+  letter-spacing: 0.08em;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -610,9 +618,9 @@ body.nav-open .nav-mobile { display: flex; }
   margin-bottom: 16px;
 }
 .phase-num {
-  font-family: var(--font-mono);
+  font-family: var(--font-mono); text-transform: uppercase; font-weight: 600;
   font-size: 11px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   color: var(--orange);
   background: rgba(249,115,22,0.1);
   border: 1px solid rgba(249,115,22,0.25);
@@ -620,7 +628,7 @@ body.nav-open .nav-mobile { display: flex; }
   border-radius: 20px;
 }
 .phase-title {
-  font-family: var(--font-head);
+  font-family: var(--font-head); text-transform: uppercase; font-weight: 800;
   font-size: 28px;
   color: var(--white);
   line-height: 1.1;
@@ -629,8 +637,8 @@ body.nav-open .nav-mobile { display: flex; }
 .phase-subtitle {
   font-size: 13px;
   color: var(--orange);
-  font-family: var(--font-mono);
-  letter-spacing: 0.04em;
+  font-family: var(--font-mono); text-transform: uppercase; font-weight: 600;
+  letter-spacing: 0.08em;
 }
 .phase-left { padding-right: 0; }
 .phase-right {}
@@ -647,9 +655,9 @@ body.nav-open .nav-mobile { display: flex; }
   padding: 16px 20px;
 }
 .phase-what-label {
-  font-family: var(--font-mono);
+  font-family: var(--font-mono); text-transform: uppercase; font-weight: 600;
   font-size: 10px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   color: var(--muted);
   margin-bottom: 8px;
 }
@@ -704,7 +712,7 @@ body.nav-open .nav-mobile { display: flex; }
 .audience-card.good { border-top: 3px solid var(--green); }
 .audience-card.bad  { border-top: 3px solid var(--border); }
 .audience-card h3 {
-  font-family: var(--font-body);
+  font-family: var(--font-body); text-transform: none;
   font-size: 16px;
   font-weight: 700;
   margin-bottom: 14px;
@@ -815,9 +823,9 @@ body.nav-open .nav-mobile { display: flex; }
   max-width: 640px;
 }
 .calendly-placeholder h3 {
-  font-family: var(--font-mono);
+  font-family: var(--font-mono); text-transform: uppercase; font-weight: 600;
   font-size: 12px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   color: var(--muted);
   margin-bottom: 12px;
 }
@@ -871,9 +879,9 @@ body.nav-open .nav-mobile { display: flex; }
 .footer-contact a { transition: color 0.15s; }
 .footer-contact a:hover { color: var(--gray); }
 .footer-col h4 {
-  font-family: var(--font-mono);
+  font-family: var(--font-mono); text-transform: uppercase; font-weight: 600;
   font-size: 10px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   color: var(--muted);
   margin-bottom: 16px;
 }
@@ -1049,4 +1057,78 @@ body.nav-open .nav-mobile { display: flex; }
   color: var(--orange);
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* ── 23. SITE V1: ONE CENTERED COLUMN EVERYWHERE ──
+   Every section is full width or a single centered column (max 760px).
+   No side-by-side card grids at any width. */
+strong, b,
+.btn, .nav-cta,
+.problem-card h3, .step-card h3, .audience-card h3 {
+  font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em;
+  font-weight: 600;
+}
+.problem-card h3, .step-card h3, .audience-card h3 { text-transform: none; font-size: 18px; }
+.problem-card p, .step-card p { font-size: 15px; }
+.audience-card ul li { font-size: 15px; }
+
+.hero-content, .mission-block { max-width: var(--max-w-text); margin-left: auto; margin-right: auto; text-align: center; }
+.hero h1, .hero-inner h1, .mission-block h1 { max-width: none; }
+.hero-sub { margin-left: auto; margin-right: auto; max-width: none; }
+.hero-actions, .hero-trust { justify-content: center; }
+
+.section-header-left { text-align: center; max-width: var(--max-w-text); margin-left: auto; margin-right: auto; }
+.section-header-left p { margin: 0 auto; }
+
+.stats-bar .container { flex-direction: column; gap: 24px; max-width: var(--max-w-text); }
+.stat-item { border-right: none; border-bottom: 1px solid var(--border); padding: 0 0 24px; width: 100%; }
+.stat-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+.problem-grid, .steps-grid, .audience-grid, .phase-cards {
+  grid-template-columns: 1fr;
+  max-width: var(--max-w-text);
+  margin-left: auto;
+  margin-right: auto;
+}
+.steps-grid::before { display: none; }
+.phase-card { grid-template-columns: 1fr; gap: 20px; text-align: center; }
+.phase-what { text-align: left; }
+.pricing-section, .contact-form, .contact-details, .legal-copy { max-width: var(--max-w-text); margin-left: auto; margin-right: auto; }
+.contact-details { text-align: center; }
+
+/* Offer bands (home "Two ways to start", services offers) */
+.offer-bands { display: flex; flex-direction: column; gap: 24px; max-width: var(--max-w-text); margin: 0 auto; }
+.offer-band { background: var(--bg-card); border: 1px solid var(--border); border-top: 3px solid var(--orange); border-radius: var(--radius-lg); padding: 32px 28px; text-align: center; }
+.offer-band .offer-label { font-family: var(--font-mono); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); font-size: 15px; margin-bottom: 12px; display: block; }
+.offer-band h2 { font-size: clamp(32px, 4.5vw, 44px); margin-bottom: 8px; }
+.offer-band .offer-line { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; color: var(--white); font-size: 18px; margin-bottom: 16px; }
+.offer-band p { font-size: 16px; color: var(--gray); line-height: 1.7; }
+.offer-band .phase-what { margin-top: 16px; }
+.offer-band .phase-what-body { font-size: 15px; }
+.text-cta { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; font-family: var(--font-mono); text-transform: uppercase; font-weight: 600; letter-spacing: 0.08em; color: var(--orange-hl); text-decoration: underline; text-underline-offset: 4px; }
+.text-cta:hover { color: var(--white); }
+.fine-print { font-size: 14px; color: var(--gray); line-height: 1.6; max-width: var(--max-w-text); margin: 24px auto 0; text-align: center; }
+.credit-line { font-size: 13px; color: var(--gray); margin-top: 10px; font-style: italic; }
+
+/* Footer: one centered column */
+.footer-grid { grid-template-columns: 1fr; gap: 32px; text-align: center; max-width: var(--max-w-text); margin-left: auto; margin-right: auto; }
+.footer-brand p { max-width: none; }
+.footer-contact, .footer-col ul { align-items: center; }
+.footer-social { justify-content: center; margin-top: 20px; }
+.footer-umbrella { font-size: 13px; color: var(--gray); line-height: 1.6; text-align: center; max-width: var(--max-w-text); margin: 0 auto 24px; }
+.footer-bottom { flex-direction: column; justify-content: center; text-align: center; gap: 8px; }
+.footer-bottom p { color: var(--gray); }
+
+/* Tap targets ≥ 44px and visible focus */
+.nav-links a, .footer-col ul li a, .footer-contact a, .footer-legal a { display: inline-flex; align-items: center; min-height: 44px; }
+.footer-col ul { gap: 0; }
+.nav-cta, .btn-sm { min-height: 44px; }
+.social-link { width: 44px; height: 44px; }
+.nav-toggle { width: 44px; height: 44px; padding: 8px; }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible { outline: 3px solid var(--orange-hl); outline-offset: 3px; border-radius: 4px; }
+
+@media (max-width: 768px) {
+  .btn-lg { white-space: normal; text-align: center; max-width: 100%; }
+  .hero-actions .btn { width: 100%; }
+  .offer-band { padding: 28px 20px; }
 }
