@@ -220,6 +220,8 @@
     .consent input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--ink)}
     .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
     .form-card .btn{width:100%;display:flex}
+    .booking-embed{max-width:760px;margin:0 auto}
+    .booking-embed iframe{display:block;width:100%;min-height:700px}
     .form-note{font-size:14px;color:var(--gray-600);margin-top:12px;text-align:center}
     .form-status{margin-top:12px;font-family:var(--semi);font-weight:600;text-align:center}
     .form-status:empty{display:none}
@@ -277,15 +279,11 @@
 </head>
 <body>
 <!-- ═══ CONFIG ═══
-  sheet_endpoint: the Google Apps Script web-app URL that writes leads to your Google Sheet
-                  (see _ops/install-leads-sheet.gs). Empty = the form still works in preview but saves nowhere.
   spots_left / next_start / concurrent: the scarcity strip only shows when ALL three are filled.
   show_proof: stays false until real, permitted client proof exists.
 -->
 <script>
   window.INSTALL_CONFIG = {
-    sheet_endpoint: "https://script.google.com/macros/s/AKfycbwwsr3iMOmsz5qUlOsVP4rDpjZdhSSU87PKz3Z2hcLFWMUEu1LwU6Gpqgvvz6Bnfry2/exec",
-    calendly_url:   "https://calendly.com/jacob-structtek/30min",
     concurrent:     "",   // e.g. "2"
     spots_left:     "",   // e.g. "1"
     next_start:     "",   // e.g. "December 1"
@@ -501,34 +499,9 @@
   <div class="col">
     <h2 id="book-h">Book your install call.</h2>
     <p class="lead">Tell me a little about your crew, then pick a time on the next screen.</p>
-    <form class="form-card" id="lead-form" novalidate>
-      <div class="hp" aria-hidden="true"><label for="f-company">Company website</label><input id="f-company" name="company_website" type="text" tabindex="-1" autocomplete="off"></div>
-      <div class="row2">
-        <div class="field"><label for="f-name">First name <span class="req" aria-hidden="true">*</span></label><input id="f-name" name="first_name" type="text" autocomplete="given-name" required aria-describedby="e-name"><span class="err" id="e-name"></span></div>
-        <div class="field"><label for="f-phone">Phone <span class="req" aria-hidden="true">*</span></label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="e-phone"><span class="err" id="e-phone"></span></div>
-      </div>
-      <div class="field"><label for="f-email">Email <span class="req" aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="e-email"><span class="err" id="e-email"></span></div>
-      <div class="row2">
-        <div class="field"><label for="f-trade">Trade <span class="req" aria-hidden="true">*</span></label>
-          <select id="f-trade" name="trade" required aria-describedby="e-trade">
-            <option value="">Choose one</option><option>Roofing</option><option>Exteriors/Siding</option><option>Concrete</option><option>Remodeling</option><option>Other</option>
-          </select><span class="err" id="e-trade"></span></div>
-        <div class="field"><label for="f-crew">Crew size <span class="req" aria-hidden="true">*</span></label>
-          <select id="f-crew" name="crew_size" required aria-describedby="e-crew">
-            <option value="">Choose one</option><option>1-3</option><option>4-6</option><option>7-9</option><option>10+</option>
-          </select><span class="err" id="e-crew"></span></div>
-      </div>
-      <div class="field"><label for="f-leak">Biggest leak right now <span class="opt">(optional)</span></label><input id="f-leak" name="biggest_leak" type="text" maxlength="200" autocomplete="off"></div>
-
-      <label class="consent" for="f-sms">
-        <input id="f-sms" name="sms_consent" type="checkbox">
-        <span id="sms-text">I agree to receive text messages from StructTech LLC about my inquiry and scheduling at the number provided. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. See our <a href="/privacy-policy/">Privacy Policy</a> and <a href="/terms/">Terms</a>.</span>
-      </label>
-
-      <button type="submit" class="btn" id="submit-btn">Book My Install Call →</button>
-      <p class="form-note">By submitting, you agree to our <a href="/terms/">Terms</a> and <a href="/privacy-policy/">Privacy Policy</a>.</p>
-      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-    </form>
+    <div class="booking-embed" id="lead-form">
+<iframe src="https://api.leadconnectorhq.com/widget/booking/wUdqxKZrj7R9dy0nRuHC" allow="payment" style="width: 100%;border:none;overflow: hidden;" scrolling="no" id="wUdqxKZrj7R9dy0nRuHC_1796007646060"></iframe><br><script src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript"></script>
+    </div>
   </div>
 </section>
 
@@ -670,7 +643,6 @@
       ga('cta_click', { location: a.getAttribute('data-cta') });
       var form = document.getElementById('book');
       form.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-      setTimeout(function () { document.getElementById('f-name').focus({ preventScroll: true }); }, 450);
       history.replaceState(null, '', '#book');
     });
   });
@@ -722,83 +694,6 @@
   formEl.addEventListener('focusin', function () { formFocus = true; syncBar(); });
   formEl.addEventListener('focusout', function () { setTimeout(function () { formFocus = formEl.contains(document.activeElement); syncBar(); }, 0); });
 
-  /* ── Form ── */
-  var loadedAt = Date.now();
-  function cookie(n) { var m = document.cookie.match('(?:^|; )' + n + '=([^;]*)'); return m ? decodeURIComponent(m[1]) : ''; }
-  function uuid() {
-    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
-    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); });
-  }
-  var checks = [
-    ['f-name', 'e-name', function (v) { return v.trim().length >= 1 ? '' : 'Enter your first name.'; }],
-    ['f-phone', 'e-phone', function (v) { return v.replace(/\D/g, '').length >= 10 ? '' : 'Enter a 10-digit phone number.'; }],
-    ['f-email', 'e-email', function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Enter a valid email.'; }],
-    ['f-trade', 'e-trade', function (v) { return v ? '' : 'Pick your trade.'; }],
-    ['f-crew', 'e-crew', function (v) { return v ? '' : 'Pick your crew size.'; }]
-  ];
-  function validate() {
-    var first = null;
-    checks.forEach(function (c) {
-      var el = document.getElementById(c[0]), msg = c[2](el.value);
-      document.getElementById(c[1]).textContent = msg;
-      el.setAttribute('aria-invalid', msg ? 'true' : 'false');
-      if (msg && !first) first = el;
-    });
-    if (first) first.focus();
-    return !first;
-  }
-  var btn = document.getElementById('submit-btn'), status = document.getElementById('form-status');
-  formEl.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (!validate()) return;
-    btn.disabled = true; btn.textContent = 'Sending…';
-
-    var v = function (id) { return document.getElementById(id).value.trim(); };
-    var eventId = uuid();
-    var fbclid = attr.fbclid || '';
-    var smsChecked = document.getElementById('f-sms').checked;
-    var data = {
-      first_name: v('f-name'), phone: v('f-phone'), email: v('f-email'),
-      trade: v('f-trade'), crew_size: v('f-crew'), biggest_leak: v('f-leak'),
-      sms_consent: smsChecked,
-      sms_consent_text: smsChecked ? document.getElementById('sms-text').textContent.replace(/\s+/g, ' ').trim() : '',
-      sms_consent_at: smsChecked ? new Date().toISOString() : '',
-      tag: 'grand-slam-lead', source: 'landing-install',
-      utm_source: attr.utm_source || '', utm_medium: attr.utm_medium || '', utm_campaign: attr.utm_campaign || '',
-      utm_content: attr.utm_content || '', utm_term: attr.utm_term || '', fbclid: fbclid,
-      fbp: cookie('_fbp'), fbc: cookie('_fbc') || (fbclid ? 'fb.1.' + Date.now() + '.' + fbclid : ''),
-      landing_url: attr.landing_url || location.href, referrer: attr.referrer || '',
-      submitted_at: new Date().toISOString(), event_id: eventId
-    };
-
-    var isBot = v('f-company') !== '' || (Date.now() - loadedAt) < 3000;
-
-    function finish() {
-      // Name/email go to the next page through sessionStorage, not the URL,
-      // so they never land in GA4 / Meta page URLs.
-      ss(SS_LEAD, { name: data.first_name, email: data.email });
-      location.href = '/install/booked/';
-    }
-
-    if (isBot) { setTimeout(finish, 400); return; }
-
-    track('Lead', { content_name: 'install_call', value: 5000, currency: 'USD' }, { eventID: eventId });
-    ga('generate_lead', { value: 5000, currency: 'USD', event_id: eventId });
-
-    var endpoint = String(cfg.sheet_endpoint || '').trim();
-    if (!endpoint) {
-      console.warn('[install] sheet_endpoint is empty; lead not saved anywhere (preview only).', data);
-      setTimeout(finish, 300);
-      return;
-    }
-    // Apps Script web apps don't return CORS headers, so post as text/plain with no-cors.
-    // The response can't be read; on a network error we still move the visitor on.
-    var done = false;
-    var timer = setTimeout(function () { if (!done) { done = true; finish(); } }, 6000);
-    fetch(endpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data), keepalive: true })
-      .catch(function (err) { console.error('[install] lead post failed', err); ga('lead_post_error', { message: String(err) }); })
-      .then(function () { if (!done) { done = true; clearTimeout(timer); finish(); } });
-  });
 })();
 </script>
 </body>
