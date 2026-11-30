@@ -1022,3 +1022,31 @@ body.nav-open .nav-mobile { display: flex; }
   text-underline-offset: 3px;
 }
 .legal-copy a:hover { color: var(--orange-hl); }
+.legal-copy h2 {
+  font-size: 28px;
+  color: var(--white);
+  margin: 40px 0 14px;
+}
+
+/* ── 22. CONTACT PAGE ── */
+.contact-form {
+  width: 100%;
+  max-width: var(--max-w-text);
+}
+.contact-form iframe {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  border: none;
+}
+.contact-details {
+  max-width: var(--max-w-text);
+  margin-top: 32px;
+  font-size: 15px;
+  color: var(--gray);
+}
+.contact-details a {
+  color: var(--orange);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
